@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ਐਡਵਾਂਸਡ ਜ਼ਮੀਨ ਮਿਣਤੀ ਕੈਲਕੁਲੇਟਰ</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .instruction {
+            text-align: center;
+            color: #e74c3c;
+            font-weight: bold;
+            margin-bottom: 25px;
+            background: #fdf2e9;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px dashed #edbb99;
+        }
+
+        /* Top Setup Section */
+        .setup-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            background: #e8f8f5;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #a3e4d7;
+            margin-bottom: 30px;
+        }
+        .setup-group {
+            text-align: center;
+        }
+        .setup-group label {
+            display: block;
+            font-size: 18px;
+            font-weight: bold;
+            color: #0e6655;
+            margin-bottom: 10px;
+        }
+        .setup-group input {
+            width: 60%;
+            padding: 12px;
+            font-size: 18px;
+            text-align: center;
+            border: 2px solid #1abc9c;
+            border-radius: 8px;
+            background: #fff;
+        }
+        .setup-group input:focus {
+            outline: none;
+            border-color: #16a085;
+            box-shadow: 0 0 8px rgba(26, 188, 156, 0.4);
+        }
+
+        /* Parallel Inputs Section */
+        .parallel-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .input-card {
+            background: #fafcfc;
+            border: 1px solid #e5e8e8;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .input-card h3 {
+            text-align: center;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #bdc3c7;
+        }
+        .color-1 { color: #d35400; border-bottom-color: #e67e22 !important; }
+        .color-2 { color: #27ae60; border-bottom-color: #2ecc71 !important; }
+
+        .input-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .input-row label {
+            font-weight: bold;
+            color: #555;
+            width: 40%;
+        }
+        .input-row input {
+            width: 55%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            text-align: center;
+        }
+        .input-row input:focus {
+            outline: none;
+            border-color: #3498db;
+            background: #ebf5fb;
+        }
+
+        /* Button */
+        .btn-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        button {
+            padding: 15px 50px;
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(41, 128, 185, 0.3);
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #1a5276;
+            transform: translateY(-2px);
+        }
+
+        /* Results Section */
+        .results-area {
+            display: none;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .result-card {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #d5dbdb;
+            background: #fff;
+        }
+        .card-header {
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+        }
+        .header-1 { background-color: #e67e22; }
+        .header-2 { background-color: #27ae60; }
+        
+        table { width: 100%; border-collapse: collapse; }
+        td { padding: 15px; border-bottom: 1px solid #f2f3f4; font-size: 15px; }
+        tr:last-child td { border-bottom: none; }
+        .td-label { font-weight: bold; background: #fafcfc; width: 40%; border-right: 1px solid #f2f3f4; color: #444; }
+        .td-value { color: #222; }
+
+        @media (max-width: 768px) {
+            .setup-section, .parallel-inputs, .results-area {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>ਐਡਵਾਂਸਡ ਜ਼ਮੀਨ ਮਿਣਤੀ ਕੈਲਕੁਲੇਟਰ</h1>
+    <div class="instruction">ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਹੇਠਾਂ ਦਿੱਤੇ ਖਾਨਿਆਂ ਵਿੱਚ ਆਪਣੀ ਮਰਜ਼ੀ ਅਨੁਸਾਰ ਦੋਵੇਂ ਕਰਮਾਂ ਦੇ ਇੰਚ ਭਰੋ!</div>
+
+    <div class="setup-section">
+        <div class="setup-group">
+            <label for="k1_size">ਪਹਿਲੀ ਕਰਮ (ਇੰਚਾਂ ਵਿੱਚ)</label>
+            <input type="number" id="k1_size" placeholder="ਉਦਾਹਰਨ: 57.5">
+        </div>
+        <div class="setup-group">
+            <label for="k2_size">ਦੂਜੀ ਕਰਮ (ਇੰਚਾਂ ਵਿੱਚ)</label>
+            <input type="number" id="k2_size" placeholder="ਉਦਾਹਰਨ: 66">
+        </div>
+    </div>
+
+    <div class="parallel-inputs">
+        <div class="input-card">
+            <h3 class="color-1" id="title_k1">ਪਹਿਲੀ ਕਰਮ ਦੀਆਂ ਭੁਜਾਵਾਂ</h3>
+            <div class="input-row">
+                <label>ਲੰਬਾਈ 1:</label>
+                <input type="number" id="k1_l1" oninput="syncInputs('k1_l1', 'k2_l1', true)">
+            </div>
+            <div class="input-row">
+                <label>ਲੰਬਾਈ 2:</label>
+                <input type="number" id="k1_l2" oninput="syncInputs('k1_l2', 'k2_l2', true)">
+            </div>
+            <div class="input-row">
+                <label>ਚੌੜਾਈ 1:</label>
+                <input type="number" id="k1_w1" oninput="syncInputs('k1_w1', 'k2_w1', true)">
+            </div>
+            <div class="input-row">
+                <label>ਚੌੜਾਈ 2:</label>
+                <input type="number" id="k1_w2" oninput="syncInputs('k1_w2', 'k2_w2', true)">
+            </div>
+        </div>
+
+        <div class="input-card">
+            <h3 class="color-2" id="title_k2">ਦੂਜੀ ਕਰਮ ਦੀਆਂ ਭੁਜਾਵਾਂ</h3>
+            <div class="input-row">
+                <label>ਲੰਬਾਈ 1:</label>
+                <input type="number" id="k2_l1" oninput="syncInputs('k2_l1', 'k1_l1', false)">
+            </div>
+            <div class="input-row">
+                <label>ਲੰਬਾਈ 2:</label>
+                <input type="number" id="k2_l2" oninput="syncInputs('k2_l2', 'k1_l2', false)">
+            </div>
+            <div class="input-row">
+                <label>ਚੌੜਾਈ 1:</label>
+                <input type="number" id="k2_w1" oninput="syncInputs('k2_w1', 'k1_w1', false)">
+            </div>
+            <div class="input-row">
+                <label>ਚੌੜਾਈ 2:</label>
+                <input type="number" id="k2_w2" oninput="syncInputs('k2_w2', 'k1_w2', false)">
+            </div>
+        </div>
+    </div>
+
+    <div class="btn-container">
+        <button onclick="calculateLand()">ਦੋਵਾਂ ਦਾ ਰਕਬਾ ਕੱਢੋ</button>
+    </div>
+
+    <div id="resultsArea" class="results-area">
+        <div class="result-card">
+            <div class="card-header header-1" id="res_title_k1">
+                ਪਹਿਲੀ ਕਰਮ ਮੁਤਾਬਕ ਰਕਬਾ
+            </div>
+            <table>
+                <tr>
+                    <td class="td-label">ਕਿੱਲੇ ਸਮੇਤ ਵੇਰਵਾ</td>
+                    <td class="td-value" id="area_k1_full"></td>
+                </tr>
+                <tr>
+                    <td class="td-label">ਸਿਰਫ ਕਨਾਲਾਂ ਵਿੱਚ</td>
+                    <td class="td-value" id="area_k1_kanals"></td>
+                </tr>
+                <tr>
+                    <td class="td-label">ਕੁੱਲ ਮਰਲੇ</td>
+                    <td class="td-value" id="area_k1_marlas"></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="result-card">
+            <div class="card-header header-2" id="res_title_k2">
+                ਦੂਜੀ ਕਰਮ ਮੁਤਾਬਕ ਰਕਬਾ
+            </div>
+            <table>
+                <tr>
+                    <td class="td-label">ਕਿੱਲੇ ਸਮੇਤ ਵੇਰਵਾ</td>
+                    <td class="td-value" id="area_k2_full"></td>
+                </tr>
+                <tr>
+                    <td class="td-label">ਸਿਰਫ ਕਨਾਲਾਂ ਵਿੱਚ</td>
+                    <td class="td-value" id="area_k2_kanals"></td>
+                </tr>
+                <tr>
+                    <td class="td-label">ਕੁੱਲ ਮਰਲੇ</td>
+                    <td class="td-value" id="area_k2_marlas"></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Update titles automatically when Karam sizes are entered
+    document.getElementById('k1_size').addEventListener('input', updateTitles);
+    document.getElementById('k2_size').addEventListener('input', updateTitles);
+
+    function updateTitles() {
+        let k1 = document.getElementById('k1_size').value;
+        let k2 = document.getElementById('k2_size').value;
+        
+        if(k1) {
+            document.getElementById('title_k1').innerText = `${k1} ਇੰਚ ਕਰਮ ਦੀਆਂ ਭੁਜਾਵਾਂ`;
+            document.getElementById('res_title_k1').innerText = `${k1} ਇੰਚ ਕਰਮ ਮੁਤਾਬਕ ਰਕਬਾ`;
+        } else {
+            document.getElementById('title_k1').innerText = `ਪਹਿਲੀ ਕਰਮ ਦੀਆਂ ਭੁਜਾਵਾਂ`;
+            document.getElementById('res_title_k1').innerText = `ਪਹਿਲੀ ਕਰਮ ਮੁਤਾਬਕ ਰਕਬਾ`;
+        }
+
+        if(k2) {
+            document.getElementById('title_k2').innerText = `${k2} ਇੰਚ ਕਰਮ ਦੀਆਂ ਭੁਜਾਵਾਂ`;
+            document.getElementById('res_title_k2').innerText = `${k2} ਇੰਚ ਕਰਮ ਮੁਤਾਬਕ ਰਕਬਾ`;
+        } else {
+            document.getElementById('title_k2').innerText = `ਦੂਜੀ ਕਰਮ ਦੀਆਂ ਭੁਜਾਵਾਂ`;
+            document.getElementById('res_title_k2').innerText = `ਦੂਜੀ ਕਰਮ ਮੁਤਾਬਕ ਰਕਬਾ`;
+        }
+    }
+
+    // Two-way Auto Sync Function
+    function syncInputs(sourceId, targetId, isK1toK2) {
+        let k1 = parseFloat(document.getElementById('k1_size').value);
+        let k2 = parseFloat(document.getElementById('k2_size').value);
+
+        if(!k1 || !k2) {
+            // ਜੇਕਰ ਉੱਪਰ ਇੰਚ ਨਹੀਂ ਭਰੇ ਤਾਂ ਆਟੋ-ਸਿੰਕ ਕੰਮ ਨਹੀਂ ਕਰੇਗਾ
+            return;
+        }
+
+        let val = parseFloat(document.getElementById(sourceId).value);
+        if(isNaN(val)) {
+            document.getElementById(targetId).value = '';
+            return;
+        }
+
+        let result = isK1toK2 ? (val * k1) / k2 : (val * k2) / k1;
+        
+        // ਦਿਖਾਉਣ ਲਈ 3 decimal ਤੱਕ ਰਾਊਂਡ ਕਰਨਾ ਤਾਂ ਜੋ ਬਹੁਤ ਲੰਬੀ ਰਕਮ ਨਾ ਆਵੇ
+        document.getElementById(targetId).value = parseFloat(result.toFixed(3));
+    }
+
+    // Area Calculation Math
+    function calculateAreaDetails(totalSarsahis) {
+        let kille = Math.floor(totalSarsahis / 1440);
+        let rem_kille = totalSarsahis % 1440;
+        let kanals = Math.floor(rem_kille / 180);
+        let rem_kanals = rem_kille % 180;
+        let marlas = Math.floor(rem_kanals / 9);
+        let sarsahis = (rem_kanals % 9).toFixed(2);
+
+        let total_kanals_display = Math.floor(totalSarsahis / 180);
+        let rem_total_kanals = totalSarsahis % 180;
+        let marlas_in_tk = Math.floor(rem_total_kanals / 9);
+        let sarsahis_in_tk = (rem_total_kanals % 9).toFixed(2);
+
+        let total_marlas_only = Math.floor(totalSarsahis / 9);
+        let rem_marlas_only = (totalSarsahis % 9).toFixed(2);
+
+        return {
+            full: `<b>${kille}</b> ਕਿੱਲੇ, <b>${kanals}</b> ਕਨਾਲਾਂ, <b>${marlas}</b> ਮਰਲੇ, <b>${sarsahis}</b> ਸਰਸਾਹੀਆਂ`,
+            kanal_marla: `<b>${total_kanals_display}</b> ਕਨਾਲਾਂ, <b>${marlas_in_tk}</b> ਮਰਲੇ, <b>${sarsahis_in_tk}</b> ਸਰਸਾਹੀਆਂ`,
+            total_marlas: `<b>${total_marlas_only}</b> ਮਰਲੇ, <b>${rem_marlas_only}</b> ਸਰਸਾਹੀਆਂ`
+        };
+    }
+
+    function calculateLand() {
+        let k1 = parseFloat(document.getElementById('k1_size').value);
+        let k2 = parseFloat(document.getElementById('k2_size').value);
+
+        if(!k1 || !k2) {
+            alert("ਕਿਰਪਾ ਕਰਕੇ ਸਭ ਤੋਂ ਉੱਪਰ ਦੋਵਾਂ ਕਰਮਾਂ ਦੇ ਇੰਚ (ਉਦਾਹਰਨ: 57.5 ਅਤੇ 66) ਜ਼ਰੂਰ ਭਰੋ!");
+            return;
+        }
+
+        // K1 Inputs
+        let k1_l1 = parseFloat(document.getElementById('k1_l1').value);
+        let k1_l2 = parseFloat(document.getElementById('k1_l2').value);
+        let k1_w1 = parseFloat(document.getElementById('k1_w1').value);
+        let k1_w2 = parseFloat(document.getElementById('k1_w2').value);
+
+        // K2 Inputs
+        let k2_l1 = parseFloat(document.getElementById('k2_l1').value);
+        let k2_l2 = parseFloat(document.getElementById('k2_l2').value);
+        let k2_w1 = parseFloat(document.getElementById('k2_w1').value);
+        let k2_w2 = parseFloat(document.getElementById('k2_w2').value);
+
+        if(isNaN(k1_l1) || isNaN(k1_l2) || isNaN(k1_w1) || isNaN(k1_w2) || 
+           isNaN(k2_l1) || isNaN(k2_l2) || isNaN(k2_w1) || isNaN(k2_w2)) {
+            alert("ਕਿਰਪਾ ਕਰਕੇ ਭੁਜਾਵਾਂ ਦੇ ਸਾਰੇ ਖਾਨੇ ਭਰੋ। ਜੇਕਰ ਇੱਕ ਪਾਸੇ ਭਰੋਗੇ ਤਾਂ ਦੂਜਾ ਪਾਸਾ ਆਪਣੇ ਆਪ ਭਰ ਜਾਵੇਗਾ।");
+            return;
+        }
+
+        // Karam 1 Area
+        let avg_length_k1 = (k1_l1 + k1_l2) / 2;
+        let avg_width_k1 = (k1_w1 + k1_w2) / 2;
+        let total_sarsahis_k1 = avg_length_k1 * avg_width_k1;
+
+        // Karam 2 Area
+        let avg_length_k2 = (k2_l1 + k2_l2) / 2;
+        let avg_width_k2 = (k2_w1 + k2_w2) / 2;
+        let total_sarsahis_k2 = avg_length_k2 * avg_width_k2;
+
+        // Print Results for K1
+        let res_k1 = calculateAreaDetails(total_sarsahis_k1);
+        document.getElementById('area_k1_full').innerHTML = res_k1.full;
+        document.getElementById('area_k1_kanals').innerHTML = res_k1.kanal_marla;
+        document.getElementById('area_k1_marlas').innerHTML = res_k1.total_marlas;
+
+        // Print Results for K2
+        let res_k2 = calculateAreaDetails(total_sarsahis_k2);
+        document.getElementById('area_k2_full').innerHTML = res_k2.full;
+        document.getElementById('area_k2_kanals').innerHTML = res_k2.kanal_marla;
+        document.getElementById('area_k2_marlas').innerHTML = res_k2.total_marlas;
+
+        // Show Section
+        document.getElementById('resultsArea').style.display = 'grid';
+    }
+</script>
+
+</body>
+</html>
